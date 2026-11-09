@@ -36,7 +36,8 @@ const blossoms: [number, number, number, number][] = [
 export async function inviteCard({ to, date }: { to?: string; date: string }) {
   const [light, italic, waterfall, beVietnam] = await fonts;
   // Cỡ tên; nét tim nối hai tên có kích thước theo cỡ này như SignatureNames trên trang (đơn vị em)
-  const nameSize = to ? 140 : 176;
+  // Tên đầy đủ "Tố Trinh & Thành Vinh" dài hơn tên gọi ngắn nên chữ nhỏ hơn để vừa khung
+  const nameSize = to ? 104 : 122;
   const lunar = lunarOf(date);
   return new ImageResponse(
     <div
@@ -112,7 +113,7 @@ export async function inviteCard({ to, date }: { to?: string; date: string }) {
               marginTop: to ? 10 : 18,
             }}
           >
-            {couple[0].name}
+            {couple[0].coverName}
             <svg
               viewBox="0 0 120 50"
               width={nameSize * 1.5}
@@ -126,7 +127,7 @@ export async function inviteCard({ to, date }: { to?: string; date: string }) {
                 <path key={i} d={d} />
               ))}
             </svg>
-            {couple[1].name}
+            {couple[1].coverName}
           </div>
           <div
             style={{

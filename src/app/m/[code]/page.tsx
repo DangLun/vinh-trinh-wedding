@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Envelope from "@/components/invite/Envelope";
+import Opening from "@/components/effects/Opening";
 import WeddingPage from "@/components/WeddingPage";
-import { coupleName, lunarYearName } from "@/config/wedding";
-import {
-  formatClockWords,
-  formatDateWords,
-  formatDotDate,
-  formatTime,
-  formatWeekday,
-} from "@/lib/date";
+import { coupleName } from "@/config/wedding";
+import { formatDotDate } from "@/lib/date";
 import {
   findGuest,
   getGuests,
@@ -54,29 +48,19 @@ export default async function InvitePage({ params }: PageProps<"/m/[code]">) {
   const guest = await findGuest((await params).code);
   if (!guest) notFound();
 
-  // Chỉ chuyền xuống Envelope (client) đúng vài chuỗi của khách này
-  const events = guestEvents(guest).map((e) => ({
-    title: e.title,
-    place: e.place,
-    address: e.address,
-    when: `${formatTime(e.time)}, ${formatWeekday(e.time)} ${formatDotDate(e.time)}`,
-    clock: formatClockWords(e.time),
-    day: formatDateWords(e.time),
-    lunar:
-      e.lunar &&
-      `Nhằm ${e.lunar[0].toLowerCase()}${e.lunar.slice(1)} năm ${lunarYearName}`,
-  }));
-
-  const first = guestEvents(guest)[0];
+  // Chỉ chuyền xuống bìa thiệp (client) đúng vài chuỗi của khách này, không chuyền cả danh sách
+  const events = guestEvents(guest);
 
   return (
     <>
-      <Envelope
-        to={inviteeLabel(guest)}
-        verb={inviteVerb(guest)}
-        note={guest.note}
-        events={events}
-        date={formatDotDate(first.time)}
+      <Opening
+        greeting={{
+          to: inviteeLabel(guest),
+          verb: inviteVerb(guest),
+          note: guest.note,
+          date: formatDotDate(events[0].time),
+          events: events.map((e) => e.title),
+        }}
       />
       <WeddingPage guest={guest} />
     </>

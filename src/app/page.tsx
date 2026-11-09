@@ -1,11 +1,11 @@
-import Intro from "@/components/effects/Intro";
+import Opening from "@/components/effects/Opening";
 import WeddingPage from "@/components/WeddingPage";
 
-// Màn mở đầu chỉ ở trang chung: link mời riêng (/m/…) đã có phong bì làm mở màn
+// Trang chung: khói mở đầu chạy ngay (lần đầu vào); link riêng (/m/…) có màn chào trước
 export default function Home() {
   return (
     <>
-      <Intro />
+      <Opening />
       <WeddingPage />
     </>
   );

@@ -70,20 +70,3 @@ export function formatDateWords(iso: string) {
   const day = p("weekday");
   return `${day[0].toUpperCase()}${day.slice(1)}, ngày ${p("day")} tháng ${p("month")} năm ${p("year")}`;
 }
-
-export type TimeLeft = {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-};
-
-export function timeUntil(target: number, now = Date.now()): TimeLeft {
-  const ms = Math.max(0, target - now);
-  return {
-    days: Math.floor(ms / 86_400_000),
-    hours: Math.floor(ms / 3_600_000) % 24,
-    minutes: Math.floor(ms / 60_000) % 60,
-    seconds: Math.floor(ms / 1000) % 60,
-  };
-}

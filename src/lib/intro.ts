@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-/** id của lớp màn mở đầu (Intro), dùng chung cho inline script, Intro và Hero */
+/** id của lớp màn mở đầu (Opening), dùng chung cho inline script, Opening và Hero */
 export const INTRO_ID = "intro";
 
 /** Đã xem màn mở đầu thì những lần sau vào thẳng trang */
@@ -8,7 +8,7 @@ export const INTRO_SEEN_KEY = "vt-intro-seen";
 
 const OPEN_EVENT = "intro:open";
 
-// Cửa đã bắt đầu mở (đặt bởi Intro). Biến cấp module: chỉ sống trong một lần tải trang.
+// Màn mở đầu đã bắt đầu tan (đặt bởi Opening). Biến cấp module: chỉ sống trong một lần tải trang.
 let opened = false;
 
 export function hasSeenIntro() {
@@ -20,7 +20,7 @@ export function hasSeenIntro() {
   }
 }
 
-/** Gọi khi màn mở đầu bắt đầu khép lại (cửa mở / bấm "Vào xem thiệp"): Hero được phép chạy hiệu ứng xuất hiện */
+/** Gọi khi màn mở đầu bắt đầu tan (khói trôi đi): Hero được phép chạy hiệu ứng xuất hiện */
 export function markIntroOpen() {
   opened = true;
   window.dispatchEvent(new Event(OPEN_EVENT));
@@ -31,7 +31,7 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener(OPEN_EVENT, onChange);
 }
 
-// Màn mở đầu là cửa sơn mài (trang chung) hoặc thiệp mời (link riêng), cùng mang id INTRO_ID.
+// Màn mở đầu (khói ở trang chung, màn chào + khói ở link riêng) mang id INTRO_ID.
 // Không có màn nào hoặc màn bị ẩn vì đã xem → mở sẵn
 function getSnapshot() {
   if (opened) return true;
