@@ -86,8 +86,11 @@ function DateRow({ date }: { date: string }) {
  * Bấm ảnh để xem lớn.
  */
 export default function Hero({
+  guestName,
   date = wedding.date,
 }: {
+  /** Link mời riêng: tên khách hiện đầu trang ("Thân mời …"), trang chung không có */
+  guestName?: string;
   /** Ngày hiện ở Hero; link mời riêng dùng ngày lễ đầu tiên khách được mời */
   date?: string;
 }) {
@@ -100,7 +103,21 @@ export default function Hero({
       <section className="bg-ivory text-ink relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-12 pb-12 text-center sm:pt-16">
         <Haze />
 
-        <motion.h1 {...riseIn(0, 0.2, play)} className="leading-none">
+        {guestName && (
+          <motion.p {...riseIn(0, 0.2, play)} className="mb-5 sm:mb-7">
+            <span className="text-gold-deep block text-xs tracking-[0.18em]">
+              Thân mời
+            </span>
+            <span className="text-ink mt-1 block font-serif text-2xl text-balance italic sm:text-3xl">
+              {guestName}
+            </span>
+          </motion.p>
+        )}
+
+        <motion.h1
+          {...riseIn(guestName ? 1 : 0, 0.2, play)}
+          className="leading-none"
+        >
           <span className="font-signature text-wine block text-[clamp(3.5rem,15vw,6.25rem)]">
             Save the Date
           </span>
