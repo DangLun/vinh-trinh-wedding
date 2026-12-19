@@ -43,24 +43,6 @@ export type SizedImage = {
   height: number;
 };
 
-type GalleryMediaBase = {
-  src: string;
-  alt: string;
-  /** Kích thước gốc — dùng để giữ tỉ lệ khung, tránh nhảy layout */
-  width: number;
-  height: number;
-};
-
-export type GalleryImage = GalleryMediaBase & { type: "image" };
-
-export type GalleryVideo = GalleryMediaBase & {
-  type: "video";
-  /** Ảnh hiện trong lúc video đang tải */
-  poster: string;
-};
-
-export type GalleryItem = GalleryImage | GalleryVideo;
-
 export type WeddingConfig = {
   groom: Person;
   bride: Person;
@@ -84,6 +66,5 @@ export type WeddingConfig = {
   /** Hạn khách hồi âm (RSVP), ISO 8601 kèm múi giờ */
   rsvpBy: string;
   events: WeddingEvent[];
-  gallery: GalleryItem[];
   music: string;
 };

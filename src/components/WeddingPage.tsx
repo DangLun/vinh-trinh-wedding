@@ -3,7 +3,6 @@ import { submitRsvp } from "@/app/m/[code]/actions";
 import Couple from "@/components/sections/Couple";
 import EventInfo from "@/components/sections/EventInfo";
 import Footer from "@/components/sections/Footer";
-import Gallery from "@/components/sections/Gallery";
 import Hero from "@/components/sections/Hero";
 import Invitation from "@/components/sections/Invitation";
 import Marquee from "@/components/sections/Marquee";
@@ -42,7 +41,6 @@ export default function WeddingPage({ guest }: { guest?: Guest }) {
           deadline={formatDotDate(wedding.rsvpBy)}
         />
       )}
-      <Gallery />
       {/* Lời chúc chỉ ghi vào sheet; link riêng thì gắn sẵn mã khách, không cần hỏi tên */}
       <Wishes
         action={sendWish.bind(null, guest?.code ?? null)}
