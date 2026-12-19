@@ -9,6 +9,7 @@ import Marquee from "@/components/sections/Marquee";
 import Rsvp from "@/components/sections/Rsvp";
 import Wishes from "@/components/sections/Wishes";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { MusicToggle } from "@/components/ui/MusicToggle";
 import { wedding } from "@/config/wedding";
 import { formatDotDate } from "@/lib/date";
 import { guestEvents, inviteeLabel } from "@/lib/guests";
@@ -35,13 +36,11 @@ export default function WeddingPage({ guest }: { guest?: Guest }) {
           code={guest.code}
           name={guest.name}
           self={guest.self}
-          formal={!!guest.formal}
           events={events.map((e) => ({
             id: e.id,
             title: e.title,
             date: formatDotDate(e.time),
           }))}
-          deadline={formatDotDate(wedding.rsvpBy)}
         />
       )}
       {/* Lời chúc chỉ ghi vào sheet; link riêng thì gắn sẵn mã khách, không cần hỏi tên */}
@@ -57,6 +56,7 @@ export default function WeddingPage({ guest }: { guest?: Guest }) {
       />
       <Footer guestName={guest?.name} />
       <BackToTop />
+      <MusicToggle src={wedding.music} />
     </main>
   );
 }

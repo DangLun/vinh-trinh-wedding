@@ -92,5 +92,4 @@ mã cũ. Xoá cả dòng khách thì Sheets cũng hỏi lại (link của khách
 
 ## Tuỳ chỉnh khác
 
-- Hạn hồi âm: `rsvpBy` trong `src/config/wedding.ts`.
 - Tên các lễ trong ô chọn cột "Lễ" lấy theo `events` trong `src/config/wedding.ts`.

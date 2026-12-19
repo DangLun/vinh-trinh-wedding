@@ -89,8 +89,6 @@ export const wedding: WeddingConfig = {
   ],
   // ISO 8601, giờ Việt Nam. Giờ các lễ là giờ mời khách (9:00), file thông tin chưa có giờ làm lễ
   date: "2027-02-13T09:00:00+07:00",
-  // Hạn hồi âm: đủ sớm để chốt số bàn với nhà hàng / người nấu
-  rsvpBy: "2027-01-31T23:59:00+07:00",
   events: [
     {
       id: "vu-quy",
@@ -114,7 +112,10 @@ export const wedding: WeddingConfig = {
       coords: { lat: 10.5676098, lng: 105.4570301 },
     },
   ],
-  music: "/music/bg.mp3",
+  // Nhạc nền: "Em Đồng Ý (I Do)" (Đức Phúc x 911), chủ dự án chọn. Đã cắt bỏ 12,5 giây dạo
+  // đầu (file bắt đầu ngay trước câu hát đầu tiên, còn 3 phút 11); đổi mốc thì cắt lại từ
+  // file gốc bằng scripts/cut-mp3.mjs
+  music: "/music/em-dong-y.mp3",
 };
 
 /** Thứ tự hiển thị tên cặp đôi: cô dâu trước, chú rể sau */

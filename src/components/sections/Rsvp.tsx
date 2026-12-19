@@ -66,9 +66,7 @@ export default function Rsvp({
   code,
   name,
   self,
-  formal,
   events,
-  deadline,
 }: {
   action: (prev: RsvpState, formData: FormData) => Promise<RsvpState>;
   code: string;
@@ -76,10 +74,7 @@ export default function Rsvp({
   name: string;
   /** "tụi em" */
   self: string;
-  formal: boolean;
   events: RsvpEvent[];
-  /** "31.01.2027" */
-  deadline: string;
 }) {
   const raw = useSyncExternalStore(
     subscribe,
@@ -170,13 +165,7 @@ export default function Rsvp({
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.6, ease: easeLuxe }}
                 >
-                  <p className="text-ink/80 text-center text-balance">
-                    {formal
-                      ? `Kính mong ${name} hồi âm giúp ${self} trước ngày ${deadline}.`
-                      : `${name} báo giúp ${self} trước ngày ${deadline} nha.`}
-                  </p>
-
-                  <fieldset className="mt-8">
+                  <fieldset>
                     <legend className="sr-only">Có đến dự được không</legend>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {[

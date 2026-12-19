@@ -63,8 +63,7 @@ export type WeddingConfig = {
   invitePhotos: [SizedImage, SizedImage, SizedImage];
   /** Thời điểm chính (tiệc cưới), ISO 8601 kèm múi giờ — dùng cho Hero */
   date: string;
-  /** Hạn khách hồi âm (RSVP), ISO 8601 kèm múi giờ */
-  rsvpBy: string;
   events: WeddingEvent[];
+  /** File nhạc nền trong public (MP3), phát lặp lại; nút bật/tắt là MusicToggle */
   music: string;
 };
