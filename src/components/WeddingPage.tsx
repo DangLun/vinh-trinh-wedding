@@ -11,7 +11,7 @@ import Wishes from "@/components/sections/Wishes";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { wedding } from "@/config/wedding";
 import { formatDotDate } from "@/lib/date";
-import { guestEvents } from "@/lib/guests";
+import { guestEvents, inviteeLabel } from "@/lib/guests";
 import type { Guest } from "@/types/guest";
 
 /** Trang cưới. Có `guest` (link mời riêng) thì lời chào, lễ được mời, đếm ngược theo khách đó. */
@@ -19,7 +19,10 @@ export default function WeddingPage({ guest }: { guest?: Guest }) {
   const events = guestEvents(guest);
   return (
     <main className="relative overflow-x-clip">
-      <Hero date={guest ? events[0].time : undefined} />
+      <Hero
+        guestName={guest && inviteeLabel(guest)}
+        date={guest ? events[0].time : undefined}
+      />
       <Marquee />
       <Couple />
       {/* Thư mời: link riêng chỉ ghi các lễ khách được mời */}
