@@ -55,11 +55,15 @@ export type WeddingConfig = {
    */
   heroImage: SizedImage & { cutout?: boolean };
   /**
-   * Hình giữa bìa thiệp (màn chào ở link riêng): cô dâu, chú rể và thú cưng. Ảnh nền sáng
-   * (trắng) là đẹp nhất: nền trắng hoà vào giấy kem; khung 4:5 lấy phần dưới ảnh
+   * Tấm bìa thiệp (màn chào ở link riêng), hiện nguyên ảnh. Tên cặp đôi được đặt lên phần
+   * nền trống ở nửa dưới ảnh (khoảng 56% đến 88% chiều cao): đổi ảnh khác bố cục thì chỉnh
+   * lại vị trí chữ trong GreetingCover
    */
   coverArt: SizedImage;
-  /** Ba ảnh ở phần "Thư mời": [trái, giữa (lớn), phải], nên là ảnh dọc */
+  /**
+   * Ba ảnh ở phần "Thư mời": [trái, giữa (lớn), phải], ảnh dọc tỉ lệ 3:4. Ảnh đã xoá nền
+   * (PNG) thì hiện trên nền giấy của khung
+   */
   invitePhotos: [SizedImage, SizedImage, SizedImage];
   /** Thời điểm chính (tiệc cưới), ISO 8601 kèm múi giờ — dùng cho Hero */
   date: string;

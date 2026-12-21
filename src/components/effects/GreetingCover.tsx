@@ -19,10 +19,6 @@ export type Greeting = {
   events: string[];
 };
 
-// Mờ dần ra bốn phía, đáy mờ nhiều hơn để sàn gỗ chìm vào nền
-const FADE =
-  "radial-gradient(ellipse 62% 60% at 50% 46%, black 60%, transparent 100%)";
-
 /** Nhành lá nhỏ, vẽ sang phải; `flip` để lật sang trái */
 function Sprig({ flip }: { flip?: boolean }) {
   const leaves = [
@@ -83,9 +79,9 @@ function Ornament() {
 }
 
 /**
- * Bìa thiệp khi khách mở link riêng, theo lối thiệp "save the date" minh hoạ: ngày lớn ở
- * đầu, hình cô dâu chú rể và thú cưng ở giữa, tên cặp đôi chữ ký, rồi lời mời đích danh và
- * nút xem thiệp. Các phần hiện lần lượt từ trên xuống.
+ * Bìa thiệp khi khách mở link riêng, theo lối thiệp "save the date": ngày lớn ở đầu, tấm
+ * bìa `wedding.coverArt` ở giữa với tên cặp đôi chữ ký đặt trong phần nền trống của ảnh,
+ * rồi lời mời đích danh và nút xem thiệp. Các phần hiện lần lượt từ trên xuống.
  */
 export function GreetingCover({
   greeting,
@@ -121,9 +117,10 @@ export function GreetingCover({
       </motion.div>
 
       <motion.div
-        // Khung 4:5 lấy phần dưới ảnh (bỏ trần trống, logo); nền trắng của ảnh hoà vào giấy
-        // kem nhờ multiply, mép ảnh mờ dần nên không thấy khung chữ nhật
-        className="relative mt-6 aspect-[4/5] h-[38svh] max-h-96 min-h-56 mix-blend-multiply"
+        // Tấm bìa hiện nguyên ảnh, bề ngang theo chiều cao màn hình để cả bìa vừa một màn.
+        // Cỡ chữ bên trong tính theo bề ngang bìa (cqw) nên chữ luôn nằm gọn trong phần trống
+        className="@container relative mt-6 w-[min(100%,38svh)] min-w-56 shadow-[0_18px_40px_-22px_rgba(42,37,34,0.55)]"
+        style={{ aspectRatio: `${art.width} / ${art.height}` }}
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: easeLuxe, delay: 0.35 }}
@@ -133,32 +130,29 @@ export function GreetingCover({
           alt={art.alt}
           fill
           priority
-          sizes="(min-width: 640px) 20rem, 70vw"
-          className="object-cover object-bottom"
-          style={{ maskImage: FADE, WebkitMaskImage: FADE }}
+          sizes="(min-width: 640px) 25rem, 90vw"
+          className="object-cover"
         />
+        {/* Phần nền kem trống của ảnh: nằm trên hai nhành hoa ở góc dưới, tên vừa lọt giữa */}
+        <motion.div
+          {...riseIn(2, 0.35)}
+          className="absolute inset-x-0 top-[56%] bottom-[12%] flex flex-col items-center justify-center"
+        >
+          <p className="font-serif text-[3.6cqw] tracking-[0.24em] uppercase">
+            Lễ cưới của
+          </p>
+          <h1 className="font-signature mt-[1cqw] text-[11cqw] leading-tight">
+            {first.coverName}{" "}
+            <span className="text-gold-deep font-serif text-[0.62em] italic">
+              &amp;
+            </span>{" "}
+            {second.coverName}
+          </h1>
+        </motion.div>
       </motion.div>
 
-      <motion.div {...riseIn(2, 0.35)} className="mt-6">
-        <p className="font-serif text-sm tracking-[0.24em] uppercase">
-          Lễ cưới của
-        </p>
-        <h1 className="font-signature mt-1 text-[clamp(2.5rem,11.5vw,3.5rem)] leading-tight">
-          {first.coverName}{" "}
-          <span className="text-gold-deep font-serif text-[0.62em] italic">
-            &amp;
-          </span>{" "}
-          {second.coverName}
-        </h1>
-      </motion.div>
-
-      <motion.div {...riseIn(3, 0.35)} className="mt-5 w-full">
-        <div aria-hidden className="flex items-center justify-center gap-3">
-          <span className="bg-gold-deep/50 h-px w-16" />
-          <Heart className="text-ink/80 size-3" />
-          <span className="bg-gold-deep/50 h-px w-16" />
-        </div>
-        <p className="text-ink/75 mt-5 text-[0.7rem] tracking-[0.22em] uppercase">
+      <motion.div {...riseIn(3, 0.35)} className="mt-7 w-full">
+        <p className="text-ink/75 text-[0.7rem] tracking-[0.22em] uppercase">
           {greeting.verb}
         </p>
         <p className="mt-1.5 font-serif text-3xl italic sm:text-4xl">

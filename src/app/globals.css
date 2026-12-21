@@ -99,6 +99,10 @@ body {
   --pswp-error-text-color: var(--ivory);
   font-family: var(--font-sans), sans-serif;
 }
+/* Ảnh đã xoá nền (PNG) được lót nền giấy, không thì vest đen chìm vào nền tối */
+.pswp__img {
+  background-color: var(--paper);
+}
 .pswp__counter {
   font-family: var(--font-serif), serif;
   font-size: 1rem;

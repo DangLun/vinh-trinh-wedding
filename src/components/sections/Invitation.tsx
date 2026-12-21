@@ -24,7 +24,8 @@ const lunarLine = (e: WeddingEvent) =>
 
 /**
  * Ba ảnh: ảnh giữa lớn đứng trên, hai ảnh nhỏ thấp hơn nép sau hai bên. Khi cuộn tới,
- * hai ảnh bên trượt ra từ sau ảnh giữa (chuyển động duy nhất của phần này).
+ * hai ảnh bên trượt ra từ sau ảnh giữa (chuyển động duy nhất của phần này). Ảnh đã xoá
+ * nền nên mỗi khung lót nền giấy.
  */
 function PhotoTrio({ photos }: { photos: SizedImage[] }) {
   const [left, center, right] = photos;
@@ -52,7 +53,7 @@ function PhotoTrio({ photos }: { photos: SizedImage[] }) {
         {...lightboxImage(left)}
         {...side(1)}
         className={cn(
-          "relative z-0 mt-[16%] -mr-[5%] block aspect-[3/4] w-[31%] overflow-hidden",
+          "bg-paper relative z-0 mt-[16%] -mr-[5%] block aspect-[3/4] w-[31%] overflow-hidden",
           LIGHTBOX_FOCUS,
         )}
       >
@@ -66,7 +67,7 @@ function PhotoTrio({ photos }: { photos: SizedImage[] }) {
         transition={{ duration: 1.2, ease: easeLuxe }}
         // Viền kem tách ảnh giữa khỏi hai ảnh nép phía sau
         className={cn(
-          "border-ivory relative z-10 block aspect-[3/4] w-[42%] overflow-hidden border-[5px] shadow-[0_18px_40px_-22px_rgba(42,37,34,0.55)]",
+          "border-ivory bg-paper relative z-10 block aspect-[3/4] w-[42%] overflow-hidden border-[5px] shadow-[0_18px_40px_-22px_rgba(42,37,34,0.55)]",
           LIGHTBOX_FOCUS,
         )}
       >
@@ -76,7 +77,7 @@ function PhotoTrio({ photos }: { photos: SizedImage[] }) {
         {...lightboxImage(right)}
         {...side(-1)}
         className={cn(
-          "relative z-0 mt-[22%] -ml-[5%] block aspect-[3/4] w-[31%] overflow-hidden",
+          "bg-paper relative z-0 mt-[22%] -ml-[5%] block aspect-[3/4] w-[31%] overflow-hidden",
           LIGHTBOX_FOCUS,
         )}
       >

@@ -50,41 +50,41 @@ export const wedding: WeddingConfig = {
   // Ảnh thật của cô dâu chú rể, đã xoá nền; đã cắt bớt khoảng trống phía trên đầu
   // (file gốc 854×1280) để ảnh nằm sát tên cặp đôi
   heroImage: {
-    src: "/images/hero/main-rmbg.png",
+    src: "/images/hero/main.png",
     alt: "Cô dâu Tố Trinh và chú rể Thành Vinh giơ tay khoe nhẫn cưới",
     width: 854,
     height: 980,
     cutout: true,
   },
-  // ẢNH THỬ (ảnh mẫu studio trên mạng): hình bìa thiệp, cô dâu chú rể ôm hai chú corgi.
-  // Ảnh nền trắng: hoà vào nền kem bằng multiply, khung cắt bớt phần trên (logo studio)
+  // Bìa thiệp chủ dự án thiết kế: ảnh hai bàn tay đeo nhẫn ở nửa trên, nửa dưới là nền kem
+  // có khung chỉ vàng và hoa ở hai góc, để trống cho tên cặp đôi (GreetingCover đặt chữ vào)
   coverArt: {
-    src: "/images/cover/pet-wedding.jpg",
-    alt: "Cô dâu chú rể và hai chú corgi",
-    width: 2000,
-    height: 3000,
+    src: "/images/cover/bia-thiep.jpg",
+    alt: "Bàn tay cô dâu chú rể đeo nhẫn cưới đặt lên nhau",
+    width: 1170,
+    height: 1280,
   },
   // Ảnh thật: ba ảnh cô dâu chú rể chụp cùng nhau cho phần "Thư mời", ảnh giữa hiện lớn nhất.
-  // Ảnh thứ ba gốc là ảnh ngang 1280×854: để nguyên thì khung dọc phải phóng ảnh gấp đôi
-  // (mờ), nên đã cắt lấy phần hai người thành ảnh đứng 640×854, không phóng to
+  // Ảnh đã xoá nền, cắt về đúng tỉ lệ 3:4 của khung (bỏ khoảng trong suốt trên đầu, chân sát
+  // đáy); khung trong Invitation lót nền giấy
   invitePhotos: [
     {
-      src: "/images/invite/together-1.jpg",
-      alt: "Cô dâu chú rể cùng vẫy tay chào",
-      width: 881,
-      height: 1280,
+      src: "/images/invite/together-1.png",
+      alt: "Cô dâu váy cưới trắng cùng chú rể vẫy tay chào",
+      width: 826,
+      height: 1101,
     },
     {
-      src: "/images/invite/together-2.jpg",
-      alt: "Cô dâu ôm hoa khoác tay chú rể",
-      width: 961,
-      height: 1281,
+      src: "/images/invite/together-2.png",
+      alt: "Cô dâu áo dài đỏ cầm quạt, nắm tay chú rể",
+      width: 800,
+      height: 1067,
     },
     {
-      src: "/images/invite/together-3-portrait.jpg",
-      alt: "Cô dâu giơ tay chữ V bên chú rể",
-      width: 640,
-      height: 854,
+      src: "/images/invite/together-3.png",
+      alt: "Cô dâu ôm hoa khoác tay chú rể mặc vest kem",
+      width: 852,
+      height: 1136,
     },
   ],
   // ISO 8601, giờ Việt Nam. Giờ các lễ là giờ mời khách (9:00), file thông tin chưa có giờ làm lễ
